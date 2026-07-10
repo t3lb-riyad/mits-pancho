@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#06231d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Pancho – Menu</title>
+
+  <!-- Google Fonts: Cairo (Latin + Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SPLASH ==================== -->
+  <div id="splash" class="splash">
+    <img src="images/logo1.jpg" alt="Pancho" class="splash-img" onerror="this.style.display='none'">
+    <div class="splash-title">
+      <span class="brand-fr">Pancho</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-ar">بانشو</span>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header id="mainHeader" class="header">
+    <div class="lang-switch" id="langToggle" role="button" tabindex="0" aria-label="Switch language">
+      <span class="lang-bg-label" data-lang="fr">FR</span>
+      <span class="lang-bg-label" data-lang="ar">AR</span>
+      <div class="lang-thumb" id="langThumb">FR</div>
+    </div>
+    <div class="header-center">
+      <span class="brand-fr">Pancho</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-ar">بانشو</span>
+    </div>
+    <a class="header-logo-link" href="https://t3lb-riyad.netlify.app/" target="_blank" rel="noopener">
+      <img src="images/logo1.jpg" alt="Pancho" class="header-logo-img" onerror="this.style.display='none'">
+    </a>
+  </header>
+
+  <!-- ==================== STICKY CATEGORY BAR ==================== -->
+  <nav id="categoryBar" class="catbar">
+    <div id="catScroll" class="catbar-scroll"></div>
+  </nav>
+
+  <!-- ==================== CONTENT ==================== -->
+  <main id="mainContent" class="content">
+
+    <!-- MENU VIEW -->
+    <section id="menuView" class="view view--active">
+      <div id="menuBody" class="menu-body"></div>
+      <div id="menuLoader" class="loader">
+        <div class="loader-spin"></div>
+        <span data-i18n="loading">Chargement…</span>
+      </div>
+      <div id="menuEmpty" class="empty" style="display:none">
+        <span data-i18n="no_meals">Aucun plat disponible.</span>
+      </div>
+    </section>
+
+    <!-- LINKTREE VIEW -->
+    <section id="linktreeView" class="view">
+      <div class="lt">
+        <div class="lt-logo-wrap" id="adminTrigger">
+          <img id="ltLogo" src="images/logo1.jpg" alt="Pancho" class="lt-logo" onerror="this.style.display='none'">
+          <div class="lt-logo-fallback">P</div>
+        </div>
+        <h2 class="lt-handle">@pancho.food</h2>
+        <div id="ltLinks" class="lt-links"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAV ==================== -->
+  <nav id="bottomNav" class="bnav">
+    <button class="nav-item nav-left active" data-view="menu" id="navMenu">
+      <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+      <span class="bnav-text" data-i18n="nav_menu">Menu</span>
+    </button>
+    <button class="nav-item nav-right" data-view="linktree" id="navContact">
+      <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.63A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <span class="bnav-text" data-i18n="nav_contact">Contact</span>
+    </button>
+  </nav>
+  <div class="bnav-logo-ring pos-menu">
+    <div class="bnav-logo-disc">
+      <img id="bnavLogo" src="images/logo1.jpg" alt="" class="bnav-logo" onerror="this.parentElement.innerHTML='<div class=bnav-logo-fb>P</div>'">
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN AUTH MODAL ==================== -->
+  <div id="authOverlay" class="overlay">
+    <div class="sheet sheet--auth">
+      <button class="sheet-x" id="authClose" aria-label="Close">&times;</button>
+      <div class="auth-logo"><img src="images/logo1.jpg" alt="Pancho" class="auth-logo-img"></div>
+      <h3 class="auth-title" data-i18n="admin_title">Administration</h3>
+      <form id="authForm" autocomplete="off">
+        <input type="password" id="authPin" class="auth-input" placeholder="PIN" maxlength="8" inputmode="numeric" required>
+        <button type="submit" class="btn-accent" data-i18n="admin_login">Connexion</button>
+      </form>
+      <p id="authErr" class="auth-err" style="display:none"></p>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <div id="dashOverlay" class="overlay">
+    <div class="sheet sheet--dash">
+      <button class="sheet-x" id="dashClose" aria-label="Close">&times;</button>
+      <h3 class="dash-title" data-i18n="dashboard_title">Panneau d'administration</h3>
+
+      <div class="tabs">
+        <button class="tab tab--active" data-tab="meals" data-i18n="tab_meals">Plats</button>
+        <button class="tab" data-tab="categories" data-i18n="tab_categories">Catégories</button>
+      </div>
+
+      <div id="tabMeals" class="tabpanel tabpanel--active">
+        <button class="btn-add" id="addMealBtn" data-i18n="add_meal">+ Ajouter un plat</button>
+        <div id="mealsList" class="alist"></div>
+      </div>
+
+      <div id="tabCats" class="tabpanel">
+        <button class="btn-add" id="addCatBtn" data-i18n="add_category">+ Ajouter une catégorie</button>
+        <div id="catsList" class="alist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MEAL EDIT MODAL ==================== -->
+  <div id="mealOverlay" class="overlay">
+    <div class="sheet sheet--edit">
+      <button class="sheet-x" id="mealClose" aria-label="Close">&times;</button>
+      <h3 class="dash-title" id="mealHeading" data-i18n="edit_meal">Modifier le plat</h3>
+      <form id="mealForm" autocomplete="off" class="eform">
+        <input type="hidden" id="mealId">
+
+        <label data-i18n="field_name_fr">Nom (FR)</label>
+        <input type="text" id="mealNameFr" required>
+
+        <label data-i18n="field_name_ar">Nom (AR)</label>
+        <input type="text" id="mealNameAr" dir="rtl">
+
+        <label data-i18n="field_desc_fr">Description (FR)</label>
+        <textarea id="mealDescFr" rows="2"></textarea>
+
+        <label data-i18n="field_desc_ar">Description (AR)</label>
+        <textarea id="mealDescAr" rows="2" dir="rtl"></textarea>
+
+        <label data-i18n="field_image_file">Image de l'appareil</label>
+        <input type="file" id="mealImageFile" accept="image/*" class="form-control">
+        <div id="imagePreviewWrap" style="display:none;margin-top:8px">
+          <img id="imagePreview" src="" alt="" style="max-width:100px;height:100px;object-fit:cover;border-radius:8px">
+        </div>
+
+        <label data-i18n="field_categories">Catégories</label>
+        <div id="mealCats" class="ckgroup"></div>
+
+        <label data-i18n="field_price_options">Options de prix</label>
+        <div id="priceRows"></div>
+        <button type="button" class="btn-add btn-add--sm" id="addPriceRow">+ Option</button>
+
+        <label class="toggle">
+          <span data-i18n="field_available">Disponible</span>
+          <input type="checkbox" id="mealAvail" checked>
+          <span class="toggle-track"></span>
+        </label>
+
+        <div class="eform-actions">
+          <button type="submit" class="btn-accent" data-i18n="save">Enregistrer</button>
+          <button type="button" class="btn-ghost" id="mealCancel" data-i18n="cancel">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CATEGORY EDIT MODAL ==================== -->
+  <div id="catOverlay" class="overlay">
+    <div class="sheet sheet--edit">
+      <button class="sheet-x" id="catClose" aria-label="Close">&times;</button>
+      <h3 class="dash-title" id="catHeading" data-i18n="edit_category">Modifier la catégorie</h3>
+      <form id="catForm" autocomplete="off" class="eform">
+        <input type="hidden" id="catId">
+
+        <label data-i18n="field_cat_fr">Nom (FR)</label>
+        <input type="text" id="catNameFr" required>
+
+        <label data-i18n="field_cat_ar">Nom (AR)</label>
+        <input type="text" id="catNameAr" dir="rtl">
+
+        <label data-i18n="field_sort_order">Ordre d'affichage</label>
+        <input type="number" id="catOrder" min="0" value="0">
+
+        <div class="eform-actions">
+          <button type="submit" class="btn-accent" data-i18n="save">Enregistrer</button>
+          <button type="button" class="btn-ghost" id="catCancel" data-i18n="cancel">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
