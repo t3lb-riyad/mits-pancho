@@ -1,11 +1,9 @@
-/* ============================================================
-   app.js – Pancho Restaurant Menu & Linktree
-   ============================================================ */
+
 
 (function () {
   'use strict';
 
-  /* ─── Supabase client (null when unconfigured) ─── */
+  
   const sb = (typeof window.supabase !== 'undefined' &&
               CONFIG.SUPABASE_URL !== 'YOUR_SUPABASE_URL')
     ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY)
@@ -13,17 +11,17 @@
 
   const USE_DEMO = !sb;
 
-  /* ─── State ─── */
+  
   const S = {
     lang: CONFIG.DEFAULT_LANG || 'fr',
-    cat: 'all',          // 'all' | category uuid
-    view: 'menu',        // 'menu' | 'linktree'
-    cats: [],            // categories
-    meals: [],           // meals (with meal_categories join)
-    dashMeals: [],       // admin view (may include unavailable)
+    cat: 'all',          
+    view: 'menu',        
+    cats: [],            
+    meals: [],           
+    dashMeals: [],       
   };
 
-  /* ─── DOM cache ─── */
+  
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
 
@@ -44,20 +42,20 @@
     navContact: $('#navContact'),
     logoRing:   $('.bnav-logo-ring'),
     admTrig:    $('#adminTrigger'),
-    /* auth */
+    
     authOv:     $('#authOverlay'),
     authForm:   $('#authForm'),
     authPin:    $('#authPin'),
     authErr:    $('#authErr'),
     authClose:  $('#authClose'),
-    /* dashboard */
+    
     dashOv:     $('#dashOverlay'),
     dashClose:  $('#dashClose'),
     mealsList:  $('#mealsList'),
     catsList:   $('#catsList'),
     addMealBtn: $('#addMealBtn'),
     addCatBtn:  $('#addCatBtn'),
-    /* meal editor */
+    
     mealOv:     $('#mealOverlay'),
     mealForm:   $('#mealForm'),
     mealId:     $('#mealId'),
@@ -75,7 +73,7 @@
     addPR:      $('#addPriceRow'),
     mealClose:  $('#mealClose'),
     mealCancel: $('#mealCancel'),
-    /* cat editor */
+    
     catOv:      $('#catOverlay'),
     catForm:    $('#catForm'),
     catId:      $('#catId'),
@@ -88,7 +86,7 @@
     toast:      $('#toast'),
   };
 
-  /* ─── i18n ─── */
+  
   const I = {
     fr: {
       loading:'Chargement…',no_meals:'Aucun plat disponible.',
@@ -140,7 +138,7 @@
     D.langThumb.textContent = S.lang === 'ar' ? 'AR' : 'FR';
   }
 
-  /* ─── Helpers ─── */
+  
   function esc(s) {
     if (!s) return '';
     const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML;
@@ -175,12 +173,12 @@
   function close(o) { o.classList.remove('open'); if (!$$('.overlay.open').length) document.body.classList.remove('no-scroll'); }
   function closeAll() { [D.authOv, D.dashOv, D.mealOv, D.catOv].forEach(close); }
 
-  /* ─── Splash ─── */
+  
   function hideSplash() { D.splash.classList.add('hide'); setTimeout(() => D.splash.style.display = 'none', 600); }
-  /* Safety: force-hide splash after 3s no matter what */
+  
   setTimeout(() => { if (D.splash) { D.splash.classList.add('hide'); D.splash.style.display = 'none'; } }, 3000);
 
-  /* ─── Scroll: header fade + category bar ─── */
+  
   let _ticking = false;
   function onScroll() {
     if (!_ticking) {
@@ -199,7 +197,7 @@
     }
   }
 
-  /* ─── Data layer ─── */
+  
   async function loadCats() {
     if (sb) {
       const { data } = await sb.from('categories').select('*').order('sort_order');
@@ -227,7 +225,7 @@
     }
   }
 
-  /* ─── Render: category bar ─── */
+  
   function renderCats() {
     const allLabel = S.lang === 'ar' ? 'الكل' : 'Tous';
     let h = `<button class="chip active" data-cat="all">${allLabel}</button>`;
@@ -244,7 +242,16 @@
     }));
   }
 
-  /* ─── Render: menu ─── */
+  
+  let _cardObs;
+  function observeCards() {
+    if (_cardObs) _cardObs.disconnect();
+    _cardObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('card-visible'); _cardObs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    $$('.mgrid .mcard:not(.card-visible)').forEach((c) => _cardObs.observe(c));
+  }
+
   function renderMenu() {
     let list = S.meals;
     if (S.cat !== 'all') list = list.filter((m) => m.meal_categories && m.meal_categories.some((mc) => mc.category_id === S.cat));
@@ -258,7 +265,7 @@
     D.menuEmpty.style.display = 'none';
     D.menuLoader.style.display = 'none';
 
-    /* group by first category */
+    
     const groups = new Map();
     if (S.cat !== 'all') {
       const c = S.cats.find((x) => x.id === S.cat);
@@ -299,6 +306,7 @@
       h += '</div></div>';
     });
     D.menuBody.innerHTML = h;
+    observeCards();
   }
 
   function fmtPrice(pd) {
@@ -310,7 +318,7 @@
     return h;
   }
 
-  /* ─── Render: linktree ─── */
+  
   function renderLT() {
     const ls = CONFIG.SOCIAL_LINKS;
     let h = '';
@@ -329,7 +337,7 @@
     );
   }
 
-  /* ─── View switch ─── */
+  
   function switchView(v) {
     S.view = v;
     D.menuView.classList.toggle('view--active', v === 'menu');
@@ -347,7 +355,7 @@
     }
   }
 
-  /* ─── Language toggle ─── */
+  
   async function toggleLang() {
     S.lang = S.lang === 'fr' ? 'ar' : 'fr';
     applyI18n();
@@ -356,7 +364,7 @@
     if (D.dashOv.classList.contains('open')) { renderDashMeals(); renderDashCats(); }
   }
 
-  /* ─── Admin: Auth ─── */
+  
   function openAuth() {
     D.authPin.value = '';
     D.authErr.style.display = 'none';
@@ -377,7 +385,7 @@
     }
   }
 
-  /* ─── Admin: Dashboard ─── */
+  
   async function openDash() {
     await loadDashMeals();
     await loadCats();
@@ -413,7 +421,7 @@
     $$('[data-dc]').forEach((b) => b.addEventListener('click', () => delCat(b.dataset.dc)));
   }
 
-  /* ─── Admin: Meal CRUD ─── */
+  
   function mkPriceRow(label, price) {
     return `<div class="prow"><input type="text" class="plabel" placeholder="${t('ph_label')}" value="${esc(String(label || ''))}"><input type="number" class="pprice" placeholder="${t('ph_price')}" min="0" value="${esc(String(price || ''))}"><button type="button" class="prow-x">&times;</button></div>`;
   }
@@ -493,7 +501,7 @@
     };
     if (!payload.name_fr) return;
 
-    /* Upload image if file selected */
+    
     const file = D.mealImgFile.files[0];
     if (file) {
       const submitBtn = D.mealForm.querySelector('[type="submit"]');
@@ -539,7 +547,7 @@
         return;
       }
     } else {
-      /* demo mode: mutate in-memory */
+      
       if (id) {
         const idx = CONFIG.DEMO_MEALS.findIndex((x) => x.id === id);
         if (idx >= 0) Object.assign(CONFIG.DEMO_MEALS[idx], payload, { meal_categories: cats.map((cid) => ({ category_id: cid })) });
@@ -577,7 +585,7 @@
     toast(t('deleted'));
   }
 
-  /* ─── Admin: Category CRUD ─── */
+  
   function openCatEdit(id) {
     const isNew = !id;
     D.catHead.textContent = isNew ? t('new_category') : t('edit_category');
@@ -656,7 +664,7 @@
     toast(t('deleted'));
   }
 
-  /* ─── Admin tabs ─── */
+  
   function initTabs() {
     $$('.tab').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -669,7 +677,7 @@
     });
   }
 
-  /* ─── Events ─── */
+  
   function bindEvents() {
     D.langToggle.addEventListener('click', toggleLang);
     D.navMenu.addEventListener('click', () => switchView('menu'));
@@ -710,7 +718,7 @@
     initTabs();
   }
 
-  /* ─── Init ─── */
+  
   async function init() {
     bindEvents();
     applyI18n();

@@ -1,9 +1,3 @@
-/* ============================================================
-   style.css – Pancho Restaurant Menu
-   Mobile-first · Liquid Glass · Dark-Teal
-   ============================================================ */
-
-/* ─── TOKENS ─── */
 :root{
   --bg-a:#06231d;--bg-b:#076653;
   --btn-a:#0c342c;--btn-b:#e3ef26;
@@ -16,9 +10,10 @@
   --r-s:8px;--r-m:14px;--r-l:22px;--r-pill:50px;
   --ff-d:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
   --ff-b:'Cairo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ff-brush:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --ff-brush-ar:'Changa','Cairo',-apple-system,sans-serif;
 }
 
-/* ─── RESET ─── */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{font-size:16px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{
@@ -33,7 +28,6 @@ img{max-width:100%;display:block}
 button{cursor:pointer;font-family:inherit}
 input,textarea,select{font-family:inherit}
 
-/* ─── SPLASH ─── */
 .splash{
   position:fixed;inset:0;z-index:9999;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -54,7 +48,6 @@ input,textarea,select{font-family:inherit}
 }
 @keyframes logo-pop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
 
-/* ─── HEADER ─── */
 .header{
   position:fixed;top:0;left:0;right:0;z-index:100;
   height:var(--hdr);padding-top:var(--safe-t);
@@ -65,7 +58,7 @@ input,textarea,select{font-family:inherit}
   direction:ltr;unicode-bidi:isolate;
 }
 .header.hide{opacity:0;transform:translateY(-100%);pointer-events:none}
-/* ─── Language Toggle Switch ─── */
+
 .lang-switch{
   position:relative;width:75px;height:34px;border-radius:17px;flex-shrink:0;
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
@@ -109,7 +102,6 @@ input,textarea,select{font-family:inherit}
 }
 .header-logo-link{order:3}
 
-/* ─── CATEGORY BAR ─── */
 .catbar{
   position:fixed;top:var(--hdr);left:0;right:0;z-index:90;
   height:var(--catbar);padding-top:var(--safe-t);
@@ -126,7 +118,7 @@ input,textarea,select{font-family:inherit}
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
 .catbar-scroll::-webkit-scrollbar{display:none}
-/* ─── CHIP (inactive – 4 split rounded corners) ─── */
+
 .chip{
   flex-shrink:0;padding:10px 24px;
   position:relative;
@@ -139,13 +131,6 @@ input,textarea,select{font-family:inherit}
   -webkit-tap-highlight-color:transparent;
 }
 
-/*
-  4 isolated corner brackets via mask-composite.
-  ::before draws a full rounded-rect border, then two
-  orthogonal masks clip out the mid-sections of every side,
-  keeping only the corner arcs. The mask intersection
-  (source-in / intersect) ensures just the 4 tips survive.
-*/
 .chip::before,.chip::after{
   content:'';position:absolute;
   pointer-events:none;
@@ -155,9 +140,6 @@ input,textarea,select{font-family:inherit}
 .chip::before{
   inset:3px;border-radius:8px;
   border:2px solid var(--btn-b);
-  /* Mask 1 – keep left 10px and right 10px, cut centre horizontally */
-  /* Mask 2 – keep top 10px and bottom 10px, cut centre vertically   */
-  /* Intersection → only the 4 corner regions remain                   */
   -webkit-mask:
     linear-gradient(to right,red 10px,transparent 10px calc(100% - 10px),red calc(100% - 10px)) 0 0/100% 100% no-repeat,
     linear-gradient(to bottom,red 10px,transparent 10px calc(100% - 10px),red calc(100% - 10px)) 0 0/100% 100% no-repeat;
@@ -174,7 +156,6 @@ input,textarea,select{font-family:inherit}
 
 .chip:active{transform:scale(.95)}
 
-/* ─── CHIP (active – filled capsule) ─── */
 .chip.active{
   background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
   color:var(--bg-a);
@@ -186,7 +167,6 @@ input,textarea,select{font-family:inherit}
   opacity:0;
 }
 
-/* ─── MEAL GRID (2-column mobile) ─── */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mgrid .mcard{
   flex-direction:column;align-items:stretch;gap:0;
@@ -201,7 +181,7 @@ input,textarea,select{font-family:inherit}
 }
 .mgrid .mcard-body{padding:8px 10px 10px;min-width:0}
 .mgrid .mname{
-  font-size:11px;padding:3px 8px;
+  font-size:11px;padding:4px 12px;
   text-align:start;white-space:normal;word-break:break-word;
 }
 .mgrid .mdesc{
@@ -211,7 +191,7 @@ input,textarea,select{font-family:inherit}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .mgrid .mtags{display:none}
-/* Floating price badge over image */
+
 .mgrid .mcard-img-wrap .mprice{
   position:absolute;top:12px;right:12px;z-index:10;
   display:flex;flex-direction:column;gap:4px;
@@ -233,7 +213,6 @@ input,textarea,select{font-family:inherit}
   opacity:.75;font-weight:600;
 }
 
-/* ─── BOTTOM NAV (Floating Capsule) ─── */
 .bnav{
   position:fixed;bottom:20px;left:50%;z-index:100;
   transform:translateX(-50%);
@@ -294,17 +273,12 @@ input,textarea,select{font-family:inherit}
   font-family:var(--ff-d);font-size:22px;font-weight:800;color:var(--bg-a);
 }
 
-/* ─── CONTENT ─── */
 .content{
   padding-top:calc(var(--hdr) + var(--catbar) + 6px);
   padding-bottom:calc(106px + var(--safe-b));
   min-height:100vh;min-height:100dvh;
 }
-.view{display:none;padding:0 14px}
-.view--active{display:block;animation:fadeUp .3s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* loader / empty */
 .loader{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 0;color:var(--txt2);font-size:13px}
 .loader-spin{
   width:28px;height:28px;border:3px solid var(--glass-b);border-top-color:var(--btn-b);
@@ -313,7 +287,6 @@ input,textarea,select{font-family:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;padding:60px 20px;color:var(--txt2);font-size:14px}
 
-/* ─── MENU ─── */
 .menu-body{padding-top:4px}
 .msec{margin-bottom:22px}
 .msec-title{
@@ -321,7 +294,6 @@ input,textarea,select{font-family:inherit}
   padding:0 2px 8px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:6px;
 }
 
-/* Meal card */
 .mcard{
   display:flex;align-items:center;gap:10px;
   padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);
@@ -342,14 +314,17 @@ input,textarea,select{font-family:inherit}
 }
 .mcard-body{flex:1;min-width:0}
 
-/* Yellow textured banner for name */
 .mname{
-  display:inline-block;
-  background:var(--banner);
-  background-image:repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 6px);
-  color:var(--banner-txt);font-family:var(--ff-b);font-size:13px;font-weight:800;
-  padding:4px 12px;border-radius:4px 12px 4px 12px;line-height:1.3;
+  display:inline-block;position:relative;
+  padding:4px 14px;
+  color:var(--banner-txt);
+  font-family:var(--ff-brush);font-size:12px;font-weight:700;
+  letter-spacing:.5px;
+  line-height:1.3;
   max-width:100%;white-space:normal;word-break:break-word;text-align:start;
+  background:linear-gradient(135deg,#f7e135 0%,#e8c819 40%,#d4a813 100%);
+  border-radius:var(--r-pill);
+  box-shadow:0 2px 8px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35);
 }
 .mdesc{
   font-size:10.5px;color:var(--txt2);margin-top:3px;line-height:1.35;
@@ -362,7 +337,6 @@ input,textarea,select{font-family:inherit}
   background:rgba(255,255,255,.08);color:var(--txt2);white-space:nowrap;
 }
 
-/* Green price pill(s) */
 .mprice{
   flex-shrink:0;background:var(--pill);color:var(--pill-txt);
   font-family:var(--ff-d);font-size:12px;font-weight:700;
@@ -373,7 +347,6 @@ input,textarea,select{font-family:inherit}
 .mprice-opt{font-size:10px}
 .mprice-opt .sz{opacity:.65;font-weight:600}
 
-/* ─── LINKTREE ─── */
 .lt{display:flex;flex-direction:column;align-items:center;padding:30px 20px}
 .lt-logo-wrap{
   width:110px;height:110px;border-radius:50%;overflow:hidden;
@@ -413,7 +386,6 @@ input,textarea,select{font-family:inherit}
   background-origin:border-box;background-clip:padding-box,border-box;
 }
 
-/* ─── FOOTER ─── */
 .mits-footer-text{
   display:block;text-align:center;position:relative;
   margin-top:24px;margin-bottom:120px;
@@ -431,7 +403,6 @@ input,textarea,select{font-family:inherit}
 }
 .mits-brand-link:hover{opacity:.7}
 
-/* ─── OVERLAY + SHEET ─── */
 .overlay{
   position:fixed;inset:0;z-index:500;
   display:flex;align-items:flex-end;justify-content:center;
@@ -455,7 +426,6 @@ input,textarea,select{font-family:inherit}
 }
 .sheet-x:active{background:rgba(255,255,255,.2)}
 
-/* ─── AUTH MODAL ─── */
 .sheet--auth{text-align:center}
 .auth-logo{
   width:90px;height:90px;border-radius:50%;
@@ -475,7 +445,6 @@ input,textarea,select{font-family:inherit}
 .auth-input::placeholder{letter-spacing:2px;font-size:14px;color:var(--txt3)}
 .auth-err{margin-top:6px;color:#ff6b6b;font-size:12px}
 
-/* ─── ACCENT BUTTON ─── */
 .btn-accent{
   width:100%;padding:13px;border-radius:var(--r-m);border:none;
   background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
@@ -489,11 +458,9 @@ input,textarea,select{font-family:inherit}
 }
 .btn-ghost:active{background:rgba(255,255,255,.05)}
 
-/* ─── DASHBOARD ─── */
 .sheet--dash{padding-top:20px}
 .dash-title{font-family:var(--ff-d);font-size:17px;font-weight:700;margin-bottom:14px;text-align:center}
 
-/* tabs */
 .tabs{display:flex;gap:5px;margin-bottom:14px;background:rgba(0,0,0,.2);border-radius:var(--r-m);padding:3px}
 .tab{
   flex:1;padding:9px;border:none;border-radius:10px;background:transparent;
@@ -503,7 +470,6 @@ input,textarea,select{font-family:inherit}
 .tabpanel{display:none}
 .tabpanel--active{display:block}
 
-/* add button */
 .btn-add{
   width:100%;padding:11px;border-radius:var(--r-m);
   border:1.5px dashed rgba(255,255,255,.18);background:transparent;
@@ -512,7 +478,6 @@ input,textarea,select{font-family:inherit}
 .btn-add:active{background:rgba(255,255,255,.05)}
 .btn-add--sm{font-size:12px;padding:8px;margin-bottom:6px}
 
-/* admin list */
 .alist{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow-y:auto}
 .ali{
   display:flex;align-items:center;gap:10px;padding:11px 12px;
@@ -530,7 +495,6 @@ input,textarea,select{font-family:inherit}
 .ali-btn--del{background:rgba(255,107,107,.14);color:#ff6b6b}
 .ali-btn:active{opacity:.7}
 
-/* ─── EDIT FORM ─── */
 .sheet--edit{padding-top:20px}
 .eform{display:flex;flex-direction:column;gap:8px}
 .eform label{font-size:11.5px;font-weight:600;color:var(--txt2);margin-bottom:-4px}
@@ -542,7 +506,6 @@ input,textarea,select{font-family:inherit}
 .eform input:focus,.eform textarea:focus{border-color:var(--btn-b)}
 .eform input::placeholder,.eform textarea::placeholder{color:var(--txt3)}
 
-/* checkbox group */
 .ckgroup{display:flex;flex-wrap:wrap;gap:5px}
 .ck{
   display:flex;align-items:center;gap:3px;padding:5px 11px;
@@ -554,7 +517,6 @@ input,textarea,select{font-family:inherit}
 .ck.on{background:rgba(227,239,38,.14);border-color:var(--btn-b);color:var(--btn-b)}
 .ck input{display:none}
 
-/* price rows */
 .prow{display:flex;gap:5px;align-items:center;margin-bottom:5px}
 .prow input{flex:1;padding:9px 11px;border-radius:var(--r-s);border:1.5px solid var(--glass-b);background:rgba(0,0,0,.3);color:var(--txt);font-size:12.5px;outline:none}
 .prow input:focus{border-color:var(--btn-b)}
@@ -564,7 +526,6 @@ input,textarea,select{font-family:inherit}
   flex-shrink:0;display:flex;align-items:center;justify-content:center;
 }
 
-/* toggle */
 .toggle{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
 .toggle input{display:none}
 .toggle-track{
@@ -581,7 +542,6 @@ input,textarea,select{font-family:inherit}
 .eform-actions{display:flex;gap:8px;margin-top:4px}
 .eform-actions .btn-accent{flex:2}
 
-/* ─── TOAST ─── */
 .toast{
   position:fixed;bottom:calc(106px + var(--safe-b));left:50%;
   transform:translateX(-50%) translateY(70px);z-index:9000;
@@ -593,18 +553,41 @@ input,textarea,select{font-family:inherit}
 }
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-/* RTL */
-[dir="rtl"] .mname{border-radius:12px 4px 12px 4px}
+[dir="rtl"] .mname{font-family:var(--ff-brush-ar)}
 [dir="rtl"] .mname,[dir="rtl"] .mdesc{text-align:right}
 [dir="rtl"] .mprice-multi{align-items:flex-end}
 [dir="rtl"] .mgrid .mcard-img-wrap .mprice{right:auto;left:12px}
 
-/* ─── SCROLLBAR ─── */
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
 
-/* ─── DESKTOP CENTER ─── */
+.mgrid .mcard{
+  opacity:0;transform:translateY(20px);
+  transition:opacity .5s ease-out,transform .5s ease-out,
+             box-shadow .3s ease,border-color .3s ease;
+  cursor:pointer;
+}
+.mgrid .mcard.card-visible{
+  opacity:1;transform:translateY(0);
+}
+
+.view{display:none;padding:0 14px}
+.view--active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.mgrid .mcard.card-visible:hover{
+  transform:translateY(-2px) scale(1.02);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  border-color:rgba(250,204,21,.25);
+}
+.mgrid .mcard.card-visible:hover .mcard-img{
+  transform:scale(1.08);
+}
+.mgrid .mcard-img{
+  transition:transform .4s ease;
+}
+
 @media(min-width:500px){
   .content{max-width:480px;margin-left:auto;margin-right:auto}
   .bnav{max-width:480px;left:50%;transform:translateX(-50%);border-radius:var(--r-l) var(--r-l) 0 0}

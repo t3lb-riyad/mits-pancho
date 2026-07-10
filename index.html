@@ -7,17 +7,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Pancho – Menu</title>
-
-  <!-- Google Fonts: Cairo (Latin + Arabic) -->
+  <link rel="icon" href="images/logo1.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Changa:wght@700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ==================== SPLASH ==================== -->
   <div id="splash" class="splash">
     <img src="images/logo1.jpg" alt="Pancho" class="splash-img" onerror="this.style.display='none'">
     <div class="splash-title">
@@ -27,7 +25,6 @@
     </div>
   </div>
 
-  <!-- ==================== HEADER ==================== -->
   <header id="mainHeader" class="header">
     <div class="lang-switch" id="langToggle" role="button" tabindex="0" aria-label="Switch language">
       <span class="lang-bg-label" data-lang="fr">FR</span>
@@ -44,15 +41,12 @@
     </a>
   </header>
 
-  <!-- ==================== STICKY CATEGORY BAR ==================== -->
   <nav id="categoryBar" class="catbar">
     <div id="catScroll" class="catbar-scroll"></div>
   </nav>
 
-  <!-- ==================== CONTENT ==================== -->
   <main id="mainContent" class="content">
 
-    <!-- MENU VIEW -->
     <section id="menuView" class="view view--active">
       <div id="menuBody" class="menu-body"></div>
       <div id="menuLoader" class="loader">
@@ -64,7 +58,6 @@
       </div>
     </section>
 
-    <!-- LINKTREE VIEW -->
     <section id="linktreeView" class="view">
       <div class="lt">
         <div class="lt-logo-wrap" id="adminTrigger">
@@ -78,7 +71,6 @@
 
   </main>
 
-  <!-- ==================== BOTTOM NAV ==================== -->
   <nav id="bottomNav" class="bnav">
     <button class="nav-item nav-left active" data-view="menu" id="navMenu">
       <svg class="bnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
@@ -95,7 +87,6 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN AUTH MODAL ==================== -->
   <div id="authOverlay" class="overlay">
     <div class="sheet sheet--auth">
       <button class="sheet-x" id="authClose" aria-label="Close">&times;</button>
@@ -109,7 +100,6 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
   <div id="dashOverlay" class="overlay">
     <div class="sheet sheet--dash">
       <button class="sheet-x" id="dashClose" aria-label="Close">&times;</button>
@@ -132,7 +122,6 @@
     </div>
   </div>
 
-  <!-- ==================== MEAL EDIT MODAL ==================== -->
   <div id="mealOverlay" class="overlay">
     <div class="sheet sheet--edit">
       <button class="sheet-x" id="mealClose" aria-label="Close">&times;</button>
@@ -179,7 +168,6 @@
     </div>
   </div>
 
-  <!-- ==================== CATEGORY EDIT MODAL ==================== -->
   <div id="catOverlay" class="overlay">
     <div class="sheet sheet--edit">
       <button class="sheet-x" id="catClose" aria-label="Close">&times;</button>
@@ -204,10 +192,8 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST ==================== -->
   <div id="toast" class="toast"></div>
 
-  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
