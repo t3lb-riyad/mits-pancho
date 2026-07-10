@@ -1,9 +1,6 @@
-
-
 (function () {
   'use strict';
 
-  
   const sb = (typeof window.supabase !== 'undefined' &&
               CONFIG.SUPABASE_URL !== 'YOUR_SUPABASE_URL')
     ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY)
@@ -11,17 +8,15 @@
 
   const USE_DEMO = !sb;
 
-  
   const S = {
     lang: CONFIG.DEFAULT_LANG || 'fr',
-    cat: 'all',          
-    view: 'menu',        
-    cats: [],            
-    meals: [],           
-    dashMeals: [],       
+    cat: 'all',
+    view: 'menu',
+    cats: [],
+    meals: [],
+    dashMeals: [],
   };
 
-  
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
 
@@ -42,20 +37,17 @@
     navContact: $('#navContact'),
     logoRing:   $('.bnav-logo-ring'),
     admTrig:    $('#adminTrigger'),
-    
     authOv:     $('#authOverlay'),
     authForm:   $('#authForm'),
     authPin:    $('#authPin'),
     authErr:    $('#authErr'),
     authClose:  $('#authClose'),
-    
     dashOv:     $('#dashOverlay'),
     dashClose:  $('#dashClose'),
     mealsList:  $('#mealsList'),
     catsList:   $('#catsList'),
     addMealBtn: $('#addMealBtn'),
     addCatBtn:  $('#addCatBtn'),
-    
     mealOv:     $('#mealOverlay'),
     mealForm:   $('#mealForm'),
     mealId:     $('#mealId'),
@@ -73,7 +65,6 @@
     addPR:      $('#addPriceRow'),
     mealClose:  $('#mealClose'),
     mealCancel: $('#mealCancel'),
-    
     catOv:      $('#catOverlay'),
     catForm:    $('#catForm'),
     catId:      $('#catId'),
@@ -86,7 +77,6 @@
     toast:      $('#toast'),
   };
 
-  
   const I = {
     fr: {
       loading:'Chargement…',no_meals:'Aucun plat disponible.',
@@ -138,7 +128,6 @@
     D.langThumb.textContent = S.lang === 'ar' ? 'AR' : 'FR';
   }
 
-  
   function esc(s) {
     if (!s) return '';
     const d = document.createElement('div'); d.textContent = String(s); return d.innerHTML;
@@ -173,12 +162,9 @@
   function close(o) { o.classList.remove('open'); if (!$$('.overlay.open').length) document.body.classList.remove('no-scroll'); }
   function closeAll() { [D.authOv, D.dashOv, D.mealOv, D.catOv].forEach(close); }
 
-  
   function hideSplash() { D.splash.classList.add('hide'); setTimeout(() => D.splash.style.display = 'none', 600); }
-  
   setTimeout(() => { if (D.splash) { D.splash.classList.add('hide'); D.splash.style.display = 'none'; } }, 3000);
 
-  
   let _ticking = false;
   function onScroll() {
     if (!_ticking) {
@@ -197,7 +183,6 @@
     }
   }
 
-  
   async function loadCats() {
     if (sb) {
       const { data } = await sb.from('categories').select('*').order('sort_order');
@@ -225,7 +210,6 @@
     }
   }
 
-  
   function renderCats() {
     const allLabel = S.lang === 'ar' ? 'الكل' : 'Tous';
     let h = `<button class="chip active" data-cat="all">${allLabel}</button>`;
@@ -234,15 +218,8 @@
       h += `<button class="chip" data-cat="${c.id}">${esc(lbl)}</button>`;
     });
     D.catScroll.innerHTML = h;
-    $$('.chip').forEach((ch) => ch.addEventListener('click', () => {
-      S.cat = ch.dataset.cat;
-      $$('.chip').forEach((c) => c.classList.remove('active'));
-      ch.classList.add('active');
-      renderMenu();
-    }));
   }
 
-  
   let _cardObs;
   function observeCards() {
     if (_cardObs) _cardObs.disconnect();
@@ -252,36 +229,17 @@
     $$('.mgrid .mcard:not(.card-visible)').forEach((c) => _cardObs.observe(c));
   }
 
-  function renderMenu() {
-    let list = S.meals;
-    if (S.cat !== 'all') list = list.filter((m) => m.meal_categories && m.meal_categories.some((mc) => mc.category_id === S.cat));
-
-    if (!list.length) {
-      D.menuBody.innerHTML = '';
-      D.menuEmpty.style.display = '';
-      D.menuLoader.style.display = 'none';
-      return;
-    }
-    D.menuEmpty.style.display = 'none';
-    D.menuLoader.style.display = 'none';
-
-    
+  function buildMenuHTML() {
     const groups = new Map();
-    if (S.cat !== 'all') {
-      const c = S.cats.find((x) => x.id === S.cat);
-      groups.set(c ? (S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr) : '', list);
-    } else {
-      list.forEach((m) => {
-        const cid = m.meal_categories && m.meal_categories.length ? m.meal_categories[0].category_id : null;
-        const c = S.cats.find((x) => x.id === cid);
-        const key = c ? (S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr) : (S.lang === 'ar' ? 'أخرى' : 'Autres');
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(m);
-      });
-    }
+    S.meals.forEach((m) => {
+      const cid = m.meal_categories && m.meal_categories.length ? m.meal_categories[0].category_id : null;
+      const c = S.cats.find((x) => x.id === cid);
+      const key = c ? (S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr) : (S.lang === 'ar' ? 'أخرى' : 'Autres');
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(m);
+    });
 
     let h = '';
-    let delay = 0;
     groups.forEach((meals, sec) => {
       h += '<div class="msec">';
       if (sec) h += `<div class="msec-title">${esc(sec)}</div>`;
@@ -293,20 +251,61 @@
           ? `<img class="mcard-img" src="${safeImgSrc(m.image_url)}" alt="${esc(name)}" loading="lazy">`
           : '<div class="mcard-ph">🍽</div>';
         const prices = fmtPrice(m.price_data);
+        const catIds = (m.meal_categories || []).map((mc) => mc.category_id).join(',');
 
-        h += `<div class="mcard" style="animation-delay:${delay}ms">`;
+        h += `<div class="mcard" data-meal-id="${m.id}" data-cats="${catIds}">`;
         h += `<div class="mcard-img-wrap">${imgInner}${prices}</div>`;
         h += '<div class="mcard-body">';
         h += `<div class="mname">${esc(name)}</div>`;
         if (desc) h += `<div class="mdesc">${esc(desc)}</div>`;
         h += '</div>';
         h += '</div>';
-        delay += 35;
       });
       h += '</div></div>';
     });
-    D.menuBody.innerHTML = h;
+    return h;
+  }
+
+  function applyFilter() {
+    const cards = $$('.mgrid .mcard');
+    if (S.cat === 'all') {
+      cards.forEach((c) => { c.style.display = ''; });
+      $$('.msec').forEach((s) => { s.style.display = ''; });
+    } else {
+      cards.forEach((c) => {
+        const cats = (c.dataset.cats || '').split(',');
+        c.style.display = cats.includes(S.cat) ? '' : 'none';
+      });
+      $$('.msec').forEach((sec) => {
+        const visibleCards = sec.querySelectorAll('.mcard:not([style*="display: none"])');
+        sec.style.display = visibleCards.length ? '' : 'none';
+      });
+    }
+    const anyVisible = $$('.mgrid .mcard:not([style*="display: none"])').length > 0;
+    D.menuEmpty.style.display = anyVisible ? 'none' : '';
+    D.menuLoader.style.display = 'none';
+  }
+
+  function renderMenu() {
+    if (!S.meals.length) {
+      D.menuBody.innerHTML = '';
+      D.menuEmpty.style.display = '';
+      D.menuLoader.style.display = 'none';
+      return;
+    }
+    D.menuEmpty.style.display = 'none';
+    D.menuLoader.style.display = 'none';
+    D.menuBody.innerHTML = buildMenuHTML();
+    applyFilter();
     observeCards();
+  }
+
+  function filterMenu(cat) {
+    S.cat = cat;
+    $$('.chip').forEach((c) => c.classList.remove('active'));
+    const activeChip = $(`.chip[data-cat="${cat}"]`);
+    if (activeChip) activeChip.classList.add('active');
+    applyFilter();
   }
 
   function fmtPrice(pd) {
@@ -318,7 +317,6 @@
     return h;
   }
 
-  
   function renderLT() {
     const ls = CONFIG.SOCIAL_LINKS;
     let h = '';
@@ -337,7 +335,6 @@
     );
   }
 
-  
   function switchView(v) {
     S.view = v;
     D.menuView.classList.toggle('view--active', v === 'menu');
@@ -355,7 +352,6 @@
     }
   }
 
-  
   async function toggleLang() {
     S.lang = S.lang === 'fr' ? 'ar' : 'fr';
     applyI18n();
@@ -364,7 +360,6 @@
     if (D.dashOv.classList.contains('open')) { renderDashMeals(); renderDashCats(); }
   }
 
-  
   function openAuth() {
     D.authPin.value = '';
     D.authErr.style.display = 'none';
@@ -385,7 +380,6 @@
     }
   }
 
-  
   async function openDash() {
     await loadDashMeals();
     await loadCats();
@@ -406,8 +400,6 @@
       h += `<div class="ali"><div class="ali-info"><div class="ali-name">${esc(nm)}</div><div class="ali-sub">${esc(cn)} · ${av}</div></div><div class="ali-actions"><button class="ali-btn ali-btn--edit" data-em="${m.id}">✎</button><button class="ali-btn ali-btn--del" data-dm="${m.id}">✕</button></div></div>`;
     });
     D.mealsList.innerHTML = h || '<p style="text-align:center;color:var(--txt3);padding:20px">—</p>';
-    $$('[data-em]').forEach((b) => b.addEventListener('click', () => openMealEdit(b.dataset.em)));
-    $$('[data-dm]').forEach((b) => b.addEventListener('click', () => delMeal(b.dataset.dm)));
   }
 
   function renderDashCats() {
@@ -417,11 +409,8 @@
       h += `<div class="ali"><div class="ali-info"><div class="ali-name">${esc(nm)}</div><div class="ali-sub">Order: ${c.sort_order}</div></div><div class="ali-actions"><button class="ali-btn ali-btn--edit" data-ec="${c.id}">✎</button><button class="ali-btn ali-btn--del" data-dc="${c.id}">✕</button></div></div>`;
     });
     D.catsList.innerHTML = h || '<p style="text-align:center;color:var(--txt3);padding:20px">—</p>';
-    $$('[data-ec]').forEach((b) => b.addEventListener('click', () => openCatEdit(b.dataset.ec)));
-    $$('[data-dc]').forEach((b) => b.addEventListener('click', () => delCat(b.dataset.dc)));
   }
 
-  
   function mkPriceRow(label, price) {
     return `<div class="prow"><input type="text" class="plabel" placeholder="${t('ph_label')}" value="${esc(String(label || ''))}"><input type="number" class="pprice" placeholder="${t('ph_price')}" min="0" value="${esc(String(price || ''))}"><button type="button" class="prow-x">&times;</button></div>`;
   }
@@ -501,7 +490,6 @@
     };
     if (!payload.name_fr) return;
 
-    
     const file = D.mealImgFile.files[0];
     if (file) {
       const submitBtn = D.mealForm.querySelector('[type="submit"]');
@@ -527,27 +515,27 @@
       try {
         if (id) {
           const { error } = await sb.from('meals').update(payload).eq('id', id);
-          if (error) { console.error('Meal update error:', error.message); toast(t('error')); return; }
+          if (error) { toast(t('error')); return; }
           await sb.from('meal_categories').delete().eq('meal_id', id);
           if (cats.length) {
             const { error: mcErr } = await sb.from('meal_categories').insert(cats.map((cid) => ({ meal_id: id, category_id: cid })));
-            if (mcErr) console.error('Meal categories error:', mcErr.message);
+            if (mcErr) {
+            }
           }
         } else {
           const { data, error } = await sb.from('meals').insert(payload).select().single();
-          if (error) { console.error('Meal insert error:', error.message); toast(t('error')); return; }
+          if (error) { toast(t('error')); return; }
           if (data && cats.length) {
             const { error: mcErr } = await sb.from('meal_categories').insert(cats.map((cid) => ({ meal_id: data.id, category_id: cid })));
-            if (mcErr) console.error('Meal categories error:', mcErr.message);
+            if (mcErr) {
+            }
           }
         }
       } catch (err) {
-        console.error('Meal save exception:', err);
         toast(t('error'));
         return;
       }
     } else {
-      
       if (id) {
         const idx = CONFIG.DEMO_MEALS.findIndex((x) => x.id === id);
         if (idx >= 0) Object.assign(CONFIG.DEMO_MEALS[idx], payload, { meal_categories: cats.map((cid) => ({ category_id: cid })) });
@@ -571,7 +559,6 @@
     if (sb) {
       const { error } = await sb.from('meals').delete().eq('id', id);
       if (error) {
-        console.error('Meal delete error:', error.message);
         toast(t('error'));
         return;
       }
@@ -585,7 +572,6 @@
     toast(t('deleted'));
   }
 
-  
   function openCatEdit(id) {
     const isNew = !id;
     D.catHead.textContent = isNew ? t('new_category') : t('edit_category');
@@ -615,14 +601,12 @@
         if (id) res = await sb.from('categories').update(payload).eq('id', id);
         else res = await sb.from('categories').insert(payload);
         if (res.error) {
-          console.error('Category save error:', res.error.message);
           toast(res.error.message.includes('duplicate') || res.error.code === '23505'
             ? t('duplicate_cat')
             : t('error'));
           return;
         }
       } catch (err) {
-        console.error('Category save exception:', err);
         toast(t('error'));
         return;
       }
@@ -648,7 +632,6 @@
     if (sb) {
       const { error } = await sb.from('categories').delete().eq('id', id);
       if (error) {
-        console.error('Category delete error:', error.message);
         toast(error.code === '23503'
           ? (S.lang === 'ar' ? 'لا يمكن الحذف: تحتوي على أطباق' : 'Impossible: contient des plats')
           : t('error'));
@@ -664,20 +647,6 @@
     toast(t('deleted'));
   }
 
-  
-  function initTabs() {
-    $$('.tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        $$('.tab').forEach((t) => t.classList.remove('tab--active'));
-        $$('.tabpanel').forEach((p) => p.classList.remove('tabpanel--active'));
-        tab.classList.add('tab--active');
-        const id = tab.dataset.tab === 'meals' ? '#tabMeals' : '#tabCats';
-        $(id).classList.add('tabpanel--active');
-      });
-    });
-  }
-
-  
   function bindEvents() {
     D.langToggle.addEventListener('click', toggleLang);
     D.navMenu.addEventListener('click', () => switchView('menu'));
@@ -715,10 +684,42 @@
       }
     });
 
-    initTabs();
+    D.catScroll.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      filterMenu(chip.dataset.cat);
+    });
+
+    D.mealsList.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-em]');
+      if (editBtn) { openMealEdit(editBtn.dataset.em); return; }
+      const delBtn = e.target.closest('[data-dm]');
+      if (delBtn) { delMeal(delBtn.dataset.dm); }
+    });
+
+    D.catsList.addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-ec]');
+      if (editBtn) { openCatEdit(editBtn.dataset.ec); return; }
+      const delBtn = e.target.closest('[data-dc]');
+      if (delBtn) { delCat(delBtn.dataset.dc); }
+    });
+
+    D.mealCats.addEventListener('change', (e) => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if (cb) cb.closest('.ck').classList.toggle('on', cb.checked);
+    });
+
+    D.dashOv.querySelector('.tabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.tab');
+      if (!tab) return;
+      $$('.tab').forEach((t) => t.classList.remove('tab--active'));
+      $$('.tabpanel').forEach((p) => p.classList.remove('tabpanel--active'));
+      tab.classList.add('tab--active');
+      const id = tab.dataset.tab === 'meals' ? '#tabMeals' : '#tabCats';
+      $(id).classList.add('tabpanel--active');
+    });
   }
 
-  
   async function init() {
     bindEvents();
     applyI18n();
