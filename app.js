@@ -8,9 +8,6 @@
 
   const USE_DEMO = !sb;
 
-  const ORDER = ['Pizza','Burger','Tacos','Wrap','Salade','Tajine','Pizza Frite','Suppléments'];
-  function catSort(nameFr) { const i = ORDER.indexOf(nameFr); return i === -1 ? 999 : i; }
-
   const S = {
     lang: CONFIG.DEFAULT_LANG || 'fr',
     cat: 'all',
@@ -216,7 +213,7 @@
   function renderCats() {
     const allLabel = S.lang === 'ar' ? 'الكل' : 'Tous';
     let h = `<button class="chip active" data-cat="all">${allLabel}</button>`;
-    const sorted = [...S.cats].sort((a, b) => catSort(a.name_fr) - catSort(b.name_fr));
+    const sorted = [...S.cats].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
     sorted.forEach((c) => {
       const lbl = S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr;
       h += `<button class="chip" data-cat="${c.id}">${esc(lbl)}</button>`;
@@ -239,12 +236,12 @@
       const cid = m.meal_categories && m.meal_categories.length ? m.meal_categories[0].category_id : null;
       const c = S.cats.find((x) => x.id === cid);
       const key = c ? (S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr) : (S.lang === 'ar' ? 'أخرى' : 'Autres');
-      const nameFr = c ? c.name_fr : 'ZZZZZ';
-      if (!groupMeta.has(key)) groupMeta.set(key, { nameFr, meals: [] });
+      const sortOrder = c ? (c.sort_order || 0) : 9999;
+      if (!groupMeta.has(key)) groupMeta.set(key, { sortOrder, meals: [] });
       groupMeta.get(key).meals.push(m);
     });
 
-    const sorted = [...groupMeta.entries()].sort((a, b) => catSort(a[1].nameFr) - catSort(b[1].nameFr));
+    const sorted = [...groupMeta.entries()].sort((a, b) => a[1].sortOrder - b[1].sortOrder);
 
     let h = '';
     sorted.forEach(([sec, { meals }]) => {
@@ -411,7 +408,7 @@
 
   function renderDashCats() {
     let h = '';
-    const sorted = [...S.cats].sort((a, b) => catSort(a.name_fr) - catSort(b.name_fr));
+    const sorted = [...S.cats].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
     sorted.forEach((c) => {
       const nm = S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr;
       h += `<div class="ali"><div class="ali-info"><div class="ali-name">${esc(nm)}</div><div class="ali-sub">Order: ${c.sort_order}</div></div><div class="ali-actions"><button class="ali-btn ali-btn--edit" data-ec="${c.id}">✎</button><button class="ali-btn ali-btn--del" data-dc="${c.id}">✕</button></div></div>`;
