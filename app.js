@@ -8,6 +8,9 @@
 
   const USE_DEMO = !sb;
 
+  const ORDER = ['Pizza','Burger','Tacos','Wrap','Salade','Tajine','Pizza Frite','Suppléments'];
+  function catSort(nameFr) { const i = ORDER.indexOf(nameFr); return i === -1 ? 999 : i; }
+
   const S = {
     lang: CONFIG.DEFAULT_LANG || 'fr',
     cat: 'all',
@@ -213,7 +216,8 @@
   function renderCats() {
     const allLabel = S.lang === 'ar' ? 'الكل' : 'Tous';
     let h = `<button class="chip active" data-cat="all">${allLabel}</button>`;
-    S.cats.forEach((c) => {
+    const sorted = [...S.cats].sort((a, b) => catSort(a.name_fr) - catSort(b.name_fr));
+    sorted.forEach((c) => {
       const lbl = S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr;
       h += `<button class="chip" data-cat="${c.id}">${esc(lbl)}</button>`;
     });
@@ -230,17 +234,20 @@
   }
 
   function buildMenuHTML() {
-    const groups = new Map();
+    const groupMeta = new Map();
     S.meals.forEach((m) => {
       const cid = m.meal_categories && m.meal_categories.length ? m.meal_categories[0].category_id : null;
       const c = S.cats.find((x) => x.id === cid);
       const key = c ? (S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr) : (S.lang === 'ar' ? 'أخرى' : 'Autres');
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(m);
+      const nameFr = c ? c.name_fr : 'ZZZZZ';
+      if (!groupMeta.has(key)) groupMeta.set(key, { nameFr, meals: [] });
+      groupMeta.get(key).meals.push(m);
     });
 
+    const sorted = [...groupMeta.entries()].sort((a, b) => catSort(a[1].nameFr) - catSort(b[1].nameFr));
+
     let h = '';
-    groups.forEach((meals, sec) => {
+    sorted.forEach(([sec, { meals }]) => {
       h += '<div class="msec">';
       if (sec) h += `<div class="msec-title">${esc(sec)}</div>`;
       h += '<div class="mgrid">';
@@ -404,7 +411,8 @@
 
   function renderDashCats() {
     let h = '';
-    S.cats.forEach((c) => {
+    const sorted = [...S.cats].sort((a, b) => catSort(a.name_fr) - catSort(b.name_fr));
+    sorted.forEach((c) => {
       const nm = S.lang === 'ar' ? (c.name_ar || c.name_fr) : c.name_fr;
       h += `<div class="ali"><div class="ali-info"><div class="ali-name">${esc(nm)}</div><div class="ali-sub">Order: ${c.sort_order}</div></div><div class="ali-actions"><button class="ali-btn ali-btn--edit" data-ec="${c.id}">✎</button><button class="ali-btn ali-btn--del" data-dc="${c.id}">✕</button></div></div>`;
     });
